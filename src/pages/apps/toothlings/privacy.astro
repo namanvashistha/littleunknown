@@ -1,0 +1,39 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+---
+<Base
+  title="Toothlings · privacy"
+  description="Privacy policy for Toothlings. No ads, no tracking, no recordings. A small backup so a new phone can carry on."
+>
+  <PageHead title="privacy" intro="Toothlings is made for children, so it keeps as little as it can. No ads, no tracking, no recordings." />
+  <div class="measure doc">
+    <p>The app has no advertising, no analytics, no third-party SDKs and no tracking of any kind. A grown-up sets it up; the child never types anything in.</p>
+    <h2>What is backed up</h2>
+    <p>So a family can move to a new phone without losing their child's progress, the app keeps a copy of its saved data on our server (Supabase, hosted in Mumbai, India). The copy holds:</p>
+    <ul>
+      <li>your child's first name and birthday, as a grown-up entered them</li>
+      <li>which mornings and nights were brushed, and for how long</li>
+      <li>the diet diary, the tooth map and which stories were played</li>
+      <li>the app's settings, the app version, and a random account number made on first launch</li>
+    </ul>
+    <p>There is no sign-in, no email and no phone number. The copy is filed under that random number, and each family can only reach its own rows. We use it only to make the app work. It is never sold, shared, or used for advertising.</p>
+    <h2>What stays on the iPhone</h2>
+    <ul>
+      <li><b>Microphone.</b> The sound of brushing is recognised on the device, moment by moment, and never recorded or sent.</li>
+      <li><b>Camera.</b> The magic mirror and the toothpaste barcode scanner work on the device. No picture is saved or sent.</li>
+      <li><b>Reminders</b> are scheduled on the iPhone itself.</li>
+    </ul>
+    <h2>What you choose to share</h2>
+    <p>The diet diary can be sent to your dentist through the share sheet. It goes wherever you send it, and nowhere else. Links out of the app and sharing sit behind a grown-ups check.</p>
+    <h2>Children</h2>
+    <p>We collect only what is listed above, only to run the app, and only after a parent or guardian sets it up. A parent can ask to see or delete their child's data at any time: write to us with the child's first name and birthday as entered in the app, and we will delete the backup within 30 days. Deleting the app removes everything on the phone.</p>
+    <h2>Changes and contact</h2>
+    <p>If this ever changes, this page will be updated before the app does. Questions: <a href="mailto:hello@mail.littleunknown.com">hello@mail.littleunknown.com</a>.</p>
+    <p class="comment">Last updated 5 December 2026.</p>
+  </div>
+</Base>
+<style>
+  .doc { font-size: 1.1rem; line-height: 1.6; }
+  .doc h2 { margin-top: 2.5rem; }
+</style>
