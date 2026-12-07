@@ -4,25 +4,34 @@ import PageHead from "../../../components/PageHead.astro";
 ---
 <Base
   title="Einbürgerungstest: Leben in DE · privacy"
-  description="Privacy policy for Einbürgerungstest: Leben in DE. The app collects nothing."
+  description="Privacy policy for Einbürgerungstest: Leben in DE. No account, no ads; anonymous usage data you can turn off."
 >
-  <PageHead title="privacy" intro="Einbürgerungstest: Leben in DE collects nothing." />
+  <PageHead title="privacy" intro="Einbürgerungstest: Leben in DE has no account and no ads. It sends anonymous usage data, which you can turn off." />
   <div class="measure doc">
-    <p>The app has no accounts, no analytics, no advertising and no tracking. Nothing you do in it is sent to us or to anyone else.</p>
+    <p>The app has no accounts, no advertising and no tracking across other apps or websites. From version 1.1 it sends usage data so we can see which parts help people pass and which don't. You can switch this off in Settings → Share usage data.</p>
     <h2>What stays on your device</h2>
     <ul>
-      <li>Your language and federal state.</li>
-      <li>Which questions you have answered and how, and your mock test results.</li>
+      <li>Your answers to each question.</li>
       <li>Your read-aloud speed and translation settings.</li>
     </ul>
     <p>These live only in the app's own storage on your device. Deleting the app deletes them.</p>
+    <h2>Usage data</h2>
+    <p>Unless you turn it off, the app sends what you do in it to PostHog, an analytics service, on servers in the EU (Frankfurt). This includes:</p>
+    <ul>
+      <li>A random ID created when you install the app. It is not your name, email, Apple Account or device ID, and it is never shared with advertisers.</li>
+      <li>Actions such as opening the app, starting or leaving a practice session, starting or handing in a mock test, playing a question aloud or looking up a word, with the local hour and weekday.</li>
+      <li>Your progress as numbers: how many questions you have practised and mastered, your estimated score, your mock test scores, your chosen language and federal state.</li>
+      <li>Short screen recordings of the app (session replays), to see where people get stuck. The app has no text fields, so nothing you type is recorded.</li>
+      <li>Your app version, device model, iOS version and an approximate location (country and city) worked out from your IP address.</li>
+    </ul>
+    <p>We use this only to improve the app. It is not sold, not used for advertising and not combined with data from other companies. When you switch usage data off, nothing more is sent. To have data already sent deleted, email us and we will remove it.</p>
     <h2>Translating a word</h2>
-    <p>When you tap a German word, the app opens Apple's system translation. Apple may process that word on its servers unless you turn on offline translation in your device settings. Apple's privacy policy applies to that step. The app itself makes no network requests.</p>
+    <p>When you tap a German word, the app opens Apple's system translation. Apple may process that word on its servers unless you turn on offline translation in your device settings. Apple's privacy policy applies to that step.</p>
     <h2>Children</h2>
-    <p>Because the app collects no personal information, it collects none from children either.</p>
+    <p>The app is made for adults preparing for the citizenship test and does not knowingly collect data from children.</p>
     <h2>Changes and contact</h2>
-    <p>If this ever changes, this page will be updated before the app does. Questions: <a href="mailto:hello@mail.littleunknown.com">hello@mail.littleunknown.com</a>.</p>
-    <p class="comment">Last updated 23 October 2026.</p>
+    <p>If this changes, this page will be updated before the app does. Questions: <a href="mailto:hello@mail.littleunknown.com">hello@mail.littleunknown.com</a>.</p>
+    <p class="comment">Last updated 8 December 2026.</p>
   </div>
 </Base>
 <style>
