@@ -1,0 +1,120 @@
+---
+// namakeen wear: the t-shirt shop at /shop/. Its own look, taken from the tees themselves
+// (condensed caps, an italic serif, a handwritten word, saffron and red), not the studio's.
+// Products come from src/data/shop.json, written by marketing/pod-india/catalog.py in the monorepo.
+// Checkout is Shopify's, at shop.littleunknown.com.
+import { site } from "../site.js";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  graph?: object[];
+}
+
+const { title, description, image, graph = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const year = new Date().getFullYear();
+const policies = "https://shop.littleunknown.com/policies";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Brand", "@id": `${site.url}/shop/#brand`, name: "namakeen wear", url: `${site.url}/shop/` },
+    ...graph,
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe6">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  {image && <meta property="og:image" content={image}>}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/shop/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://cdn.shopify.com">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {site.umamiWebsiteId && (
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umamiWebsiteId} data-domains="littleunknown.com"></script>
+  )}
+  <style is:global>
+    @font-face { font-family: Anton; src: url("/shop/fonts/Anton-Regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: Serif; src: url("/shop/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: Serif; font-style: italic; src: url("/shop/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: Hand; src: url("/shop/fonts/Caveat-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+    :root {
+      --paper: #f3efe6;
+      --card: #e9e4d8;
+      --ink: #141416;
+      --soft: #6d6a64;
+      --rule: #d8d1c2;
+      --saffron: #f4a62a;
+      --red: #e0402f;
+      --display: Anton, Impact, "Arial Narrow", sans-serif;
+      --serif: Serif, Georgia, serif;
+      --hand: Hand, "Comic Sans MS", cursive;
+      --text: -apple-system, "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100svh; display: flex; flex-direction: column; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible + label { outline: 2px solid var(--red); outline-offset: 3px; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    main { flex: 1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .bar { background: var(--ink); color: var(--paper); font-size: 13px; text-align: center; padding: 8px 16px; letter-spacing: .02em; }
+    .bar b { color: var(--saffron); font-weight: 600; }
+
+    .top { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
+    .logo { text-decoration: none; display: inline-flex; align-items: baseline; gap: 6px; line-height: 1; }
+    .logo .n { font-family: var(--display); font-size: 30px; letter-spacing: .5px; text-transform: uppercase; }
+    .logo .w { font-family: var(--hand); font-weight: 700; font-size: 30px; color: var(--red); transform: rotate(-6deg) translateY(-2px); display: inline-block; }
+    .top nav { display: flex; gap: 18px; font-size: 14px; }
+    .top nav a { text-decoration: none; color: var(--soft); }
+    .top nav a:hover { color: var(--ink); }
+
+    footer { border-top: 1px solid var(--rule); margin-top: 96px; padding-block: 32px 40px; font-size: 14px; color: var(--soft); }
+    footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    footer .by { font-family: var(--serif); font-style: italic; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="bar"><b>free shipping</b> across India · printed when you order</div>
+  <header class="top wrap">
+    <a class="logo" href="/shop/" aria-label="namakeen wear, all tees"><span class="n">namakeen</span><span class="w">wear</span></a>
+    <nav aria-label="Shop">
+      <a href="/shop/#tees">tees</a>
+      <a href="https://www.instagram.com/namakeen.wear/" rel="me">instagram</a>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="wrap">
+    <div class="cols">
+      <span class="by">namakeen wear, a <a href="/">little unknown</a> thing. © {year}</span>
+      <nav aria-label="Policies">
+        <a href={`${policies}/shipping-policy`}>shipping</a>
+        <a href={`${policies}/refund-policy`}>returns</a>
+        <a href={`${policies}/privacy-policy`}>privacy</a>
+        <a href={`${policies}/terms-of-service`}>terms</a>
+        <a href="https://ig.me/m/namakeen.wear">contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

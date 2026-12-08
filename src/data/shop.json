@@ -1,0 +1,225 @@
+{
+  "checkout": "https://shop.littleunknown.com",
+  "products": [
+    {
+      "handle": "main-karta-nahi",
+      "title": "main karta nahi",
+      "line": "मैं कर्ता नहीं। I am not the doer.",
+      "body": "For the days you did your part, and the rest isn't yours to carry.",
+      "tags": [
+        "spiritual",
+        "hindi",
+        "black"
+      ],
+      "price": 699,
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_2.jpg",
+          "alt": "मैं कर्ता नहीं। I am not the doer. Oversized tee."
+        }
+      ],
+      "variants": [
+        {
+          "id": "68462084325485",
+          "size": "XS"
+        },
+        {
+          "id": "68462084161645",
+          "size": "S"
+        },
+        {
+          "id": "68462084194413",
+          "size": "M"
+        },
+        {
+          "id": "68462084227181",
+          "size": "L"
+        },
+        {
+          "id": "68462084259949",
+          "size": "XL"
+        },
+        {
+          "id": "68462084292717",
+          "size": "XXL"
+        }
+      ]
+    },
+    {
+      "handle": "spiritually-materialistic",
+      "title": "spiritually materialistic",
+      "line": "spiritually MATERIALISTIC.",
+      "body": "Meditates in the morning. Adds to cart at night. Both are true.",
+      "tags": [
+        "spiritual",
+        "identity",
+        "black"
+      ],
+      "price": 699,
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_2_249ccd5e-965d-4db4-bcf4-d1ad62e1e3ce.jpg",
+          "alt": "spiritually MATERIALISTIC. Oversized tee."
+        }
+      ],
+      "variants": [
+        {
+          "id": "68462088847469",
+          "size": "XS"
+        },
+        {
+          "id": "68462088683629",
+          "size": "S"
+        },
+        {
+          "id": "68462088716397",
+          "size": "M"
+        },
+        {
+          "id": "68462088749165",
+          "size": "L"
+        },
+        {
+          "id": "68462088781933",
+          "size": "XL"
+        },
+        {
+          "id": "68462088814701",
+          "size": "XXL"
+        }
+      ]
+    },
+    {
+      "handle": "love-me-or-hate-me",
+      "title": "love me or hate me",
+      "line": "LOVE ME OR HATE ME. but please ignore me.",
+      "body": "For the introvert who still wants to look good doing it.",
+      "tags": [
+        "introvert",
+        "identity",
+        "white"
+      ],
+      "price": 699,
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_1.jpg",
+          "alt": "LOVE ME OR HATE ME. but please ignore me. Oversized tee."
+        }
+      ],
+      "variants": [
+        {
+          "id": "68462096515181",
+          "size": "XS"
+        },
+        {
+          "id": "68462096351341",
+          "size": "S"
+        },
+        {
+          "id": "68462096384109",
+          "size": "M"
+        },
+        {
+          "id": "68462096416877",
+          "size": "L"
+        },
+        {
+          "id": "68462096449645",
+          "size": "XL"
+        },
+        {
+          "id": "68462096482413",
+          "size": "XXL"
+        }
+      ]
+    },
+    {
+      "handle": "headphones-on-duniya-off",
+      "title": "headphones on, duniya off",
+      "line": "headphones on. duniya off.",
+      "body": "The one setting that always works.",
+      "tags": [
+        "music",
+        "introvert",
+        "black"
+      ],
+      "price": 699,
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_2_9c792ea2-e729-4337-a9c6-07c545de0525.jpg",
+          "alt": "headphones on. duniya off. Oversized tee."
+        }
+      ],
+      "variants": [
+        {
+          "id": "68462106148973",
+          "size": "XS"
+        },
+        {
+          "id": "68462105985133",
+          "size": "S"
+        },
+        {
+          "id": "68462106017901",
+          "size": "M"
+        },
+        {
+          "id": "68462106050669",
+          "size": "L"
+        },
+        {
+          "id": "68462106083437",
+          "size": "XL"
+        },
+        {
+          "id": "68462106116205",
+          "size": "XXL"
+        }
+      ]
+    },
+    {
+      "handle": "side-character-energy",
+      "title": "side character energy",
+      "line": "MAIN side CHARACTER energy.",
+      "body": "Not the main character. Not trying to be. Side characters get the best lines anyway.",
+      "tags": [
+        "identity",
+        "introvert",
+        "white"
+      ],
+      "price": 699,
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_1_dcf31139-0605-41be-a525-ec743e0da676.jpg",
+          "alt": "MAIN side CHARACTER energy. Oversized tee."
+        }
+      ],
+      "variants": [
+        {
+          "id": "68462114996333",
+          "size": "XS"
+        },
+        {
+          "id": "68462114832493",
+          "size": "S"
+        },
+        {
+          "id": "68462114865261",
+          "size": "M"
+        },
+        {
+          "id": "68462114898029",
+          "size": "L"
+        },
+        {
+          "id": "68462114930797",
+          "size": "XL"
+        },
+        {
+          "id": "68462114963565",
+          "size": "XXL"
+        }
+      ]
+    }
+  ]
+}

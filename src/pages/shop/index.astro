@@ -1,0 +1,87 @@
+---
+import Shop from "../../layouts/Shop.astro";
+import shop from "../../data/shop.json";
+
+const img = (url: string, w: number) => `${url}?width=${w}`;
+const url = "https://littleunknown.com/shop/";
+const graph = [{
+  "@type": "ItemList",
+  itemListElement: shop.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${url}${p.handle}/`, name: p.title })),
+}];
+---
+<Shop
+  title="namakeen wear · oversized tees for the things you tell yourself"
+  description="Oversized 240 GSM cotton tees with lines in Hinglish and English: main karta nahi, side character energy, headphones on duniya off. ₹699, free shipping across India."
+  image={shop.products[0] && img(shop.products[0].images[0].url, 1200)}
+  graph={graph}
+>
+  <section class="hero wrap">
+    <h1>
+      <span class="a">things you tell yourself</span>
+      <span class="b">on a bad day,</span>
+      <span class="c">printed on a <em>good</em> tee.</span>
+    </h1>
+  </section>
+
+  <section id="tees" class="wrap" aria-label="All tees">
+    <ul class="grid">
+      {shop.products.map((p, i) => (
+        <li>
+          <a class="card" href={`/shop/${p.handle}/`} data-umami-event="shop-open" data-umami-event-tee={p.handle}>
+            <span class="photo">
+              <img
+                src={img(p.images[0].url, 700)}
+                srcset={`${img(p.images[0].url, 450)} 450w, ${img(p.images[0].url, 700)} 700w, ${img(p.images[0].url, 1000)} 1000w`}
+                sizes="(max-width: 640px) 50vw, (max-width: 1000px) 33vw, 360px"
+                alt={p.images[0].alt} width="682" height="875"
+                loading={i < 3 ? "eager" : "lazy"} />
+            </span>
+            <span class="name">{p.title}</span>
+            <span class="price">₹{p.price}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="about wrap">
+    <p>
+      <span class="hand">not</span> hustle quotes. not jokes for strangers.
+      just the lines you say to yourself, in the words you actually use.
+    </p>
+    <ul class="facts">
+      <li><b>240 GSM</b> heavy cotton</li>
+      <li><b>oversized</b> unisex fit</li>
+      <li><b>printed in India</b> when you order</li>
+      <li><b>free shipping</b> everywhere in India</li>
+    </ul>
+  </section>
+</Shop>
+
+<style>
+  .hero { padding-block: 40px 56px; }
+  h1 { font-weight: 400; line-height: .95; display: flex; flex-direction: column; gap: 6px; }
+  h1 .a { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 5vw, 56px); }
+  h1 .b { font-family: var(--hand); font-weight: 700; color: var(--red); font-size: clamp(34px, 5.5vw, 62px); transform: rotate(-2deg); transform-origin: left; padding-left: .4em; }
+  h1 .c { font-family: var(--display); text-transform: uppercase; font-size: clamp(44px, 9vw, 112px); letter-spacing: .5px; }
+  h1 em { font-style: normal; background: var(--saffron); padding: 0 .12em; box-decoration-break: clone; }
+
+  .grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 380px) { .grid { gap: 20px 12px; } }
+  .card { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
+  .photo { display: block; background: var(--card); border-radius: 6px; overflow: hidden; aspect-ratio: 682 / 875; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .card:hover .photo img { transform: scale(1.03); }
+  .name { font-family: var(--serif); font-size: 22px; line-height: 1.15; margin-top: 8px; }
+  .price { font-size: 14px; color: var(--soft); }
+  @media (max-width: 640px) { .name { font-size: 18px; } }
+
+  .about { margin-top: 96px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+  .about p { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); line-height: 1.2; }
+  .about .hand { font-family: var(--hand); font-weight: 700; color: var(--red); }
+  .facts { list-style: none; border-top: 1px solid var(--rule); }
+  .facts li { border-bottom: 1px solid var(--rule); padding: 12px 0; color: var(--soft); }
+  .facts b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; margin-top: 72px; } }
+</style>
