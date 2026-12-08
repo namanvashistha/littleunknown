@@ -4,7 +4,7 @@
     {
       "handle": "main-karta-nahi",
       "title": "main karta nahi",
-      "line": "मैं कर्ता नहीं। I am not the doer.",
+      "line": "I am not the doer.",
       "body": "For the days you did your part, and the rest isn't yours to carry.",
       "tags": [
         "spiritual",
@@ -14,8 +14,12 @@
       "price": 699,
       "images": [
         {
-          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_2.jpg",
-          "alt": "मैं कर्ता नहीं। I am not the doer. Oversized tee."
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/main-karta-nahi.webp",
+          "alt": "I am not the doer. Oversized tee."
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/main-karta-nahi.detail.webp",
+          "alt": "I am not the doer. Oversized tee."
         }
       ],
       "variants": [
@@ -58,7 +62,11 @@
       "price": 699,
       "images": [
         {
-          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_2_249ccd5e-965d-4db4-bcf4-d1ad62e1e3ce.jpg",
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/spiritually-materialistic.webp",
+          "alt": "spiritually MATERIALISTIC. Oversized tee."
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/spiritually-materialistic.detail.webp",
           "alt": "spiritually MATERIALISTIC. Oversized tee."
         }
       ],
@@ -102,7 +110,11 @@
       "price": 699,
       "images": [
         {
-          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_1.jpg",
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/love-me-or-hate-me.webp",
+          "alt": "LOVE ME OR HATE ME. but please ignore me. Oversized tee."
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/love-me-or-hate-me.detail.webp",
           "alt": "LOVE ME OR HATE ME. but please ignore me. Oversized tee."
         }
       ],
@@ -146,7 +158,11 @@
       "price": 699,
       "images": [
         {
-          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_2_9c792ea2-e729-4337-a9c6-07c545de0525.jpg",
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/headphones-on-duniya-off.webp",
+          "alt": "headphones on. duniya off. Oversized tee."
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/headphones-on-duniya-off.detail.webp",
           "alt": "headphones on. duniya off. Oversized tee."
         }
       ],
@@ -190,7 +206,11 @@
       "price": 699,
       "images": [
         {
-          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/Front_1_c_1_dcf31139-0605-41be-a525-ec743e0da676.jpg",
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/side-character-energy.webp",
+          "alt": "MAIN side CHARACTER energy. Oversized tee."
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/side-character-energy.detail.webp",
           "alt": "MAIN side CHARACTER energy. Oversized tee."
         }
       ],
