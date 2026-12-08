@@ -240,6 +240,54 @@
           "size": "XXL"
         }
       ]
+    },
+    {
+      "handle": "blunder-master",
+      "title": "blunder master",
+      "line": "BLUNDER MASTER.",
+      "body": "Hung the knight again. Still calm about it.",
+      "tags": [
+        "chess",
+        "identity",
+        "black"
+      ],
+      "price": 699,
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/blunder-master.webp",
+          "alt": "BLUNDER MASTER. Oversized tee."
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0859/2683/8381/files/blunder-master.detail.webp",
+          "alt": "Close-up of the print: BLUNDER MASTER."
+        }
+      ],
+      "variants": [
+        {
+          "id": "68467753484397",
+          "size": "XS"
+        },
+        {
+          "id": "68467753320557",
+          "size": "S"
+        },
+        {
+          "id": "68467753353325",
+          "size": "M"
+        },
+        {
+          "id": "68467753386093",
+          "size": "L"
+        },
+        {
+          "id": "68467753418861",
+          "size": "XL"
+        },
+        {
+          "id": "68467753451629",
+          "size": "XXL"
+        }
+      ]
     }
   ]
 }
