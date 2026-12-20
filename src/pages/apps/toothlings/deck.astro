@@ -69,20 +69,19 @@ const description = "How are your child's teeth really doing? Toothlings shows y
         </div>
       </section>
 
-      <section class="slide sky senses">
-        <h2>While they brush</h2>
-        <div class="tiles">
-          <div class="tile">
+      <section class="slide sky show senses">
+        <div class="words">
+          <h2>While they brush</h2>
+          <div class="sense">
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <rect x="44" y="18" width="32" height="56" rx="16" fill="#1B1E4B"/>
               <path d="M30 58a30 30 0 0 0 60 0" fill="none" stroke="#1B1E4B" stroke-width="8" stroke-linecap="round"/>
               <path d="M60 88v14M44 104h32" stroke="#1B1E4B" stroke-width="8" stroke-linecap="round"/>
               <path d="M14 46q-6 14 0 28M102 46q6 14 0 28" fill="none" stroke="#3DD6B5" stroke-width="7" stroke-linecap="round"/>
             </svg>
-            <h3>It hears the brushing</h3>
-            <p>The two minutes only tick while the brush is going. Nothing gets recorded.</p>
+            <div><h3>It hears the brushing</h3><p>The two minutes only tick while the brush is going. Nothing gets recorded.</p></div>
           </div>
-          <div class="tile">
+          <div class="sense">
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <ellipse cx="60" cy="52" rx="34" ry="40" fill="#E6F7FF" stroke="#1B1E4B" stroke-width="8"/>
               <path d="M60 92v14M42 108h36" stroke="#1B1E4B" stroke-width="8" stroke-linecap="round"/>
@@ -90,10 +89,10 @@ const description = "How are your child's teeth really doing? Toothlings shows y
               <path d="M48 62q12 10 24 0" fill="none" stroke="#1B1E4B" stroke-width="5" stroke-linecap="round"/>
               <path d="M92 18l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#FFCB45"/>
             </svg>
-            <h3>A magic mirror</h3>
-            <p>The front camera lets them watch themselves brush. It stays on the phone.</p>
+            <div><h3>A magic mirror</h3><p>Flip on the front camera and they watch themselves brush. It stays on the phone.</p></div>
           </div>
         </div>
+        <img class="phone" src={`${a}shot-2-brushing.jpg`} width="480" height="960" alt="Brushing: the mic is listening, the timer ring fills and sugar bugs get brushed off the teeth">
       </section>
 
       <section class="slide sky show">
@@ -265,13 +264,12 @@ const description = "How are your child's teeth really doing? Toothlings shows y
   }
   .card-shot.wide { width: 600px; }
 
-  /* How it knows: two drawn tiles */
-  .senses { flex-direction: column; justify-content: center; }
-  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-  .tile { background: #fff; border-radius: 28px; padding: 36px 40px; box-shadow: 0 4px 0 #EADCC0; }
-  .tile svg { width: 120px; height: 120px; display: block; margin-bottom: 16px; }
-  h3 { font-size: 40px; font-weight: 900; margin: 0 0 12px; }
-  .tile p { font-size: 26px; line-height: 1.35; color: var(--ink2); margin: 0; }
+  /* While they brush: two short points beside the brushing screen */
+  .senses h2 { font-size: 68px; margin-bottom: 32px; }
+  .sense { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 28px; }
+  .sense svg { width: 72px; height: 72px; flex: none; background: #fff; border-radius: 20px; padding: 6px; box-shadow: 0 3px 0 #EADCC0; }
+  h3 { font-size: 34px; font-weight: 900; margin: 0 0 6px; }
+  .sense p { font-size: 24px; line-height: 1.35; color: var(--ink2); margin: 0; max-width: 520px; }
 
   /* Last slide */
   .get .fine { margin-top: 28px; font-size: 26px; color: var(--navy); }
