@@ -66,12 +66,55 @@ const description = "How are your child's teeth really doing? Toothlings shows y
         <img class="phone" src={`${a}shot-grownups.jpg`} width="450" height="1000" alt="The grown-ups screen: minutes brushed each morning and night this week, and the diet diary">
       </section>
 
+      <section class="slide sky senses">
+        <h2>How it knows</h2>
+        <div class="tiles">
+          <div class="tile">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="44" y="18" width="32" height="56" rx="16" fill="#1B1E4B"/>
+              <path d="M30 58a30 30 0 0 0 60 0" fill="none" stroke="#1B1E4B" stroke-width="8" stroke-linecap="round"/>
+              <path d="M60 88v14M44 104h32" stroke="#1B1E4B" stroke-width="8" stroke-linecap="round"/>
+              <path d="M14 46q-6 14 0 28M102 46q6 14 0 28" fill="none" stroke="#3DD6B5" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+            <h3>It hears the brushing</h3>
+            <p>The two minutes only tick while the brush is going. Nothing gets recorded.</p>
+          </div>
+          <div class="tile">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <ellipse cx="60" cy="52" rx="34" ry="40" fill="#E6F7FF" stroke="#1B1E4B" stroke-width="8"/>
+              <path d="M60 92v14M42 108h36" stroke="#1B1E4B" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="49" cy="46" r="4.5" fill="#1B1E4B"/><circle cx="71" cy="46" r="4.5" fill="#1B1E4B"/>
+              <path d="M48 62q12 10 24 0" fill="none" stroke="#1B1E4B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M92 18l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#FFCB45"/>
+            </svg>
+            <h3>A magic mirror</h3>
+            <p>The front camera lets them watch themselves brush. It stays on the phone.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="slide sky show">
         <div class="words">
           <h2>See the sugar</h2>
           <p>Tap in what they ate. It counts the sweet stuff between meals.</p>
         </div>
         <img class="phone" src={`${a}shot-6-diet-diary.jpg`} width="480" height="960" alt="Diet diary with biscuits, juice and sweets marked as sugar between meals">
+      </section>
+
+      <section class="slide sky show">
+        <div class="words">
+          <h2>Check the toothpaste</h2>
+          <p>Scan the tube. It tells you if the fluoride is right for their age, and how much to use.</p>
+        </div>
+        <img class="card-shot" src={`${a}shot-paste.jpg`} width="720" height="840" alt="Toothpaste check: Signal kids has fluoride, but 500 ppm is weaker than advised from age 3. Use a pea-sized blob.">
+      </section>
+
+      <section class="slide sky show">
+        <div class="words">
+          <h2>Know what's coming</h2>
+          <p>Which tooth is wobbly, and what changes next as they grow.</p>
+        </div>
+        <img class="card-shot wide" src={`${a}shot-teeth-next.jpg`} width="720" height="373" alt="1 wobbly tooth: brush gently around it. Coming up: around 6, the front teeth get wobbly.">
       </section>
 
       <section class="slide sky show pair">
@@ -89,6 +132,7 @@ const description = "How are your child's teeth really doing? Toothlings shows y
         <div class="words">
           <h2>Try it tonight</h2>
           <p>Free on Android and iPhone.</p>
+          <p class="fine">No ads. Nothing recorded. Switch phones and it all comes back.</p>
           <small>It doesn't replace the dentist. Keep those visits going.</small>
         </div>
         <img class="qr" src={`${a}download-qr.svg`} width="240" height="240" alt="QR code for the download page">
@@ -213,7 +257,24 @@ const description = "How are your child's teeth really doing? Toothlings shows y
   .pair .phone { height: 560px; }
   .pair h2 { font-size: 68px; }
 
+  /* App cards cut out of a screen */
+  .card-shot {
+    width: 460px; height: auto; flex: none;
+    border-radius: 28px; border: 6px solid #fff;
+    box-shadow: 0 18px 44px rgba(27, 30, 75, 0.22);
+  }
+  .card-shot.wide { width: 600px; }
+
+  /* How it knows: two drawn tiles */
+  .senses { flex-direction: column; justify-content: center; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .tile { background: #fff; border-radius: 28px; padding: 36px 40px; box-shadow: 0 4px 0 #EADCC0; }
+  .tile svg { width: 120px; height: 120px; display: block; margin-bottom: 16px; }
+  h3 { font-size: 40px; font-weight: 900; margin: 0 0 12px; }
+  .tile p { font-size: 26px; line-height: 1.35; color: var(--ink2); margin: 0; }
+
   /* Last slide */
+  .get .fine { margin-top: 28px; font-size: 26px; color: var(--navy); }
   .get small { display: block; margin-top: 40px; font-size: 20px; color: var(--ink3); }
   .qr { width: 300px; height: 300px; flex: none; border-radius: 32px; background: #fff; padding: 10px; box-shadow: 0 6px 0 #EADCC0; }
 
