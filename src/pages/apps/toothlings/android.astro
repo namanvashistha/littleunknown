@@ -1,0 +1,53 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+
+// The signed release APK lives on a GitHub release, not in this repository: 66 MB a version
+// would bloat the site's history. Bump these together with each new Android build.
+const version = "1.0";
+const size = "66 MB";
+const apk = "https://github.com/namanvashistha/littleunknown/releases/download/toothlings-android-1.0/toothlings-1.0.apk";
+const sha256 = "3f20ee89dff8cd279850cc4b02719461928283b6a7fa255d5850e3617dfd799d";
+---
+<Base
+  title="Toothlings for Android"
+  description="Download Toothlings for Android, the bedtime brushing app where a little tooth brushes along with your child."
+>
+  <PageHead title="toothlings for android" intro="Toothlings is on its way to Google Play. Until then, you can install it straight from here." />
+  <div class="measure doc">
+    <p class="get">
+      <a class="download" href={apk} download>Download Toothlings {version}</a>
+      <span class="meta">Android 8 or newer · {size}</span>
+    </p>
+
+    <h2>Installing</h2>
+    <ol>
+      <li>Tap <b>Download</b> on your Android phone.</li>
+      <li>Open the file when it finishes. If Android asks, allow your browser to install apps (it's a one-time switch, and you can turn it off again after).</li>
+      <li>Tap <b>Install</b>, then open Toothlings.</li>
+    </ol>
+    <p>Android warns about apps that don't come from Google Play. That's expected here: it's the same app we're sending to Google Play, signed by little unknown.</p>
+    <p>When Toothlings is live on Google Play, it will update from there.</p>
+
+    <h2>On a computer?</h2>
+    <p>Scan this with the phone's camera.</p>
+    <img class="qr" src="/apps/toothlings/android-qr.svg" width="264" height="264" alt="QR code linking to this page" />
+
+    <p class="small">Checksum (SHA-256): <code>{sha256}</code></p>
+    <p><a href="/apps/toothlings/">Help</a> · <a href="/apps/toothlings/privacy/">Privacy policy</a></p>
+  </div>
+</Base>
+<style>
+  .doc { font-size: 1.1rem; line-height: 1.6; }
+  .doc h2 { margin-top: 2.5rem; }
+  .doc ol { padding-left: 1.4em; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 2rem 0; }
+  .download {
+    display: inline-block; padding: 0.9rem 1.5rem; border-radius: 999px;
+    background: var(--signal); color: #fff; font-weight: 600; text-decoration: none;
+  }
+  .download:hover, .download:focus-visible { filter: brightness(0.92); }
+  .meta, .small { color: var(--graphite); }
+  .small { font-size: 0.85rem; overflow-wrap: anywhere; }
+  .qr { display: block; border-radius: 12px; background: #fff; }
+</style>
