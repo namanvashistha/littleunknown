@@ -1,53 +1,168 @@
 ---
-import Base from "../../../layouts/Base.astro";
-import PageHead from "../../../components/PageHead.astro";
-
+// A Toothlings page, not a little unknown one: its own look (the app's Day theme and Nunito),
+// no site header, footer or studio name. Parents reach it from a QR code at the clinic.
+//
 // The signed release APK lives on a GitHub release, not in this repository: 66 MB a version
 // would bloat the site's history. Bump these together with each new Android build.
 const version = "1.0";
 const size = "66 MB";
 const apk = "https://github.com/namanvashistha/littleunknown/releases/download/toothlings-android-1.0/toothlings-1.0.apk";
 const sha256 = "3f20ee89dff8cd279850cc4b02719461928283b6a7fa255d5850e3617dfd799d";
+
+const url = "https://littleunknown.com/apps/toothlings/android/";
+const title = "Toothlings for Android";
+const description = "Brushing with a little tooth. Download Toothlings for Android, the bedtime brushing app where a little tooth brushes along with your child.";
+const a = "/apps/toothlings/";
+const shots = [
+  ["shot-1-morning.jpg", "A Toothling saying good morning"],
+  ["shot-2-brushing.jpg", "Brushing along with the Toothling"],
+  ["shot-4-stories.jpg", "Bedtime stories about teeth"],
+];
 ---
-<Base
-  title="Toothlings for Android"
-  description="Download Toothlings for Android, the bedtime brushing app where a little tooth brushes along with your child."
->
-  <PageHead title="toothlings for android" intro="Toothlings is on its way to Google Play. Until then, you can install it straight from here." />
-  <div class="measure doc">
-    <p class="get">
-      <a class="download" href={apk} download>Download Toothlings {version}</a>
-      <span class="meta">Android 8 or newer · {size}</span>
-    </p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={url}>
+  <meta name="theme-color" content="#FFD56B">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" href={`${a}favicon.png`}>
+  <link rel="apple-touch-icon" href={`${a}icon-192.png`}>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={`https://littleunknown.com${a}og.png`}>
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href={`${a}nunito.woff2`} as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img class="icon" src={`${a}icon-192.png`} width="96" height="96" alt="">
+      <h1>Toothlings</h1>
+      <p class="tag">Brushing with a little tooth</p>
+      <a class="download" href={apk} download>Download for Android</a>
+      <p class="meta">Version {version} · {size} · Android 8 or newer</p>
+      <p class="soon">Coming to Google Play soon. Until then, it installs straight from here.</p>
+    </header>
 
-    <h2>Installing</h2>
-    <ol>
-      <li>Tap <b>Download</b> on your Android phone.</li>
-      <li>Open the file when it finishes. If Android asks, allow your browser to install apps (it's a one-time switch, and you can turn it off again after).</li>
-      <li>Tap <b>Install</b>, then open Toothlings.</li>
-    </ol>
-    <p>Android warns about apps that don't come from Google Play. That's expected here: it's the same app we're sending to Google Play, signed by little unknown.</p>
-    <p>When Toothlings is live on Google Play, it will update from there.</p>
+    <ul class="shots" aria-label="Screenshots">
+      {shots.map(([file, alt]) => (
+        <li><img src={`${a}${file}`} width="480" height="960" alt={alt} loading="lazy"></li>
+      ))}
+    </ul>
 
-    <h2>On a computer?</h2>
-    <p>Scan this with the phone's camera.</p>
-    <img class="qr" src="/apps/toothlings/android-qr.svg" width="264" height="264" alt="QR code linking to this page" />
+    <section class="card">
+      <h2>How to install</h2>
+      <ol>
+        <li>Tap <b>Download for Android</b> on your phone.</li>
+        <li>Open the file when it finishes. If Android asks, let your browser install apps. You can switch it off again after.</li>
+        <li>Tap <b>Install</b>, then open Toothlings.</li>
+      </ol>
+      <p class="note">Android shows a warning for apps that don't come from Google Play. That's expected: it's the same app that's going to Google Play, and when it's there, it will update from Play.</p>
+    </section>
 
-    <p class="small">Checksum (SHA-256): <code>{sha256}</code></p>
-    <p><a href="/apps/toothlings/">Help</a> · <a href="/apps/toothlings/privacy/">Privacy policy</a></p>
-  </div>
-</Base>
-<style>
-  .doc { font-size: 1.1rem; line-height: 1.6; }
-  .doc h2 { margin-top: 2.5rem; }
-  .doc ol { padding-left: 1.4em; }
-  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 2rem 0; }
-  .download {
-    display: inline-block; padding: 0.9rem 1.5rem; border-radius: 999px;
-    background: var(--signal); color: #fff; font-weight: 600; text-decoration: none;
+    <section class="card qr-card">
+      <img class="qr" src={`${a}android-qr.svg`} width="168" height="168" alt="QR code for this page">
+      <div>
+        <h2>On a computer?</h2>
+        <p>Point your phone's camera at the code to open this page there.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p><a href={a}>Help</a> · <a href={`${a}privacy/`}>Privacy</a></p>
+      <p class="sum">SHA-256 {sha256}</p>
+    </footer>
+  </main>
+</body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Nunito";
+    src: url("/apps/toothlings/nunito.woff2") format("woff2");
+    font-weight: 200 1000;
+    font-display: swap;
   }
-  .download:hover, .download:focus-visible { filter: brightness(0.92); }
-  .meta, .small { color: var(--graphite); }
-  .small { font-size: 0.85rem; overflow-wrap: anywhere; }
-  .qr { display: block; border-radius: 12px; background: #fff; }
+  :root {
+    --navy: #1B1E4B;
+    --ink2: #4A4E72;
+    --ink3: #5D6185;
+    --mint: #3DD6B5;
+    --mint-edge: #1F9E83;
+    --on-mint: #10142E;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Nunito", ui-rounded, system-ui, sans-serif;
+    font-weight: 700;
+    color: var(--navy);
+    background: linear-gradient(180deg, #FFDC74 0%, #FFE7B3 38%, #FFF4DC 100%) fixed;
+    line-height: 1.5;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 20px 40px; }
+  .hero { text-align: center; }
+  .icon { border-radius: 24px; box-shadow: 0 8px 24px rgba(154, 91, 0, 0.25); }
+  h1 { font-size: 44px; font-weight: 900; line-height: 1.1; margin: 20px 0 4px; letter-spacing: -0.01em; }
+  .tag { font-size: 20px; color: var(--ink2); margin: 0 0 28px; }
+  .download {
+    display: inline-block;
+    min-height: 64px;
+    padding: 18px 36px;
+    border-radius: 22px;
+    background: var(--mint);
+    color: var(--on-mint);
+    font-size: 20px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 5px 0 var(--mint-edge);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .download:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--mint-edge); }
+  .download:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+  .meta { font-size: 15px; color: var(--ink3); margin: 16px 0 4px; }
+  .soon { font-size: 15px; color: var(--ink2); margin: 0; }
+  .shots {
+    list-style: none; padding: 0; margin: 40px 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .shots img {
+    display: block; width: 100%; height: auto;
+    border-radius: 18px; border: 3px solid #fff;
+    box-shadow: 0 6px 18px rgba(27, 30, 75, 0.15);
+  }
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+    margin: 16px 0;
+    box-shadow: 0 2px 0 #EADCC0;
+  }
+  h2 { font-size: 22px; font-weight: 900; margin: 0 0 12px; }
+  ol { margin: 0; padding-left: 1.4em; font-size: 17px; }
+  li + li { margin-top: 8px; }
+  .note { font-size: 15px; color: var(--ink3); margin: 16px 0 0; }
+  .qr-card { display: flex; align-items: center; gap: 20px; }
+  .qr-card p { margin: 0; font-size: 17px; color: var(--ink2); }
+  .qr { flex: none; width: 128px; height: 128px; }
+  footer { text-align: center; margin-top: 32px; font-size: 15px; }
+  footer a { color: var(--navy); }
+  .sum { font-size: 11px; color: var(--ink3); overflow-wrap: anywhere; font-weight: 600; }
+  @media (max-width: 420px) {
+    h1 { font-size: 38px; }
+  }
+  /* On the phone itself the QR code has nothing to do. */
+  @media (pointer: coarse) and (max-width: 700px) {
+    .qr-card { display: none; }
+  }
 </style>
