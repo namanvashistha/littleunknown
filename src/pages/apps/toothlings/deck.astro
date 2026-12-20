@@ -1,14 +1,15 @@
 ---
-// The Toothlings deck: the problem, the app, how to get it. A Toothlings page, not a
-// little unknown one (same look as ../download.astro). Figures come from the desk research in
-// the monorepo, ideas/smile-problems.md; keep the two in step.
+// The Toothlings deck, for parents: how their child's teeth are really doing, and what the app
+// shows them. Mostly pictures and big numbers, few words. A Toothlings page, not a little unknown
+// one (same look as download.astro). Figures come from the desk research in the monorepo,
+// ideas/smile-problems.md; keep the two in step.
 //
 // Slides are a fixed 1280 × 720 stage scaled to the window. Arrow keys, space, a tap on the
 // right or left half, or a swipe move between them; the slide number lives in the URL hash.
 const a = "/apps/toothlings/";
 const url = "https://littleunknown.com/apps/toothlings/deck/";
 const title = "Toothlings · deck";
-const description = "Toothlings makes the night brush something a small child wants to do: two calm minutes with a little tooth.";
+const description = "How are your child's teeth really doing? Toothlings shows you, one brush at a time.";
 ---
 <!doctype html>
 <html lang="en">
@@ -33,133 +34,62 @@ const description = "Toothlings makes the night brush something a small child wa
   <div class="viewport">
     <div class="stage" id="stage">
 
-      <section class="slide sky title-slide">
+      <section class="slide sky cover">
         <img class="big-icon" src={`${a}icon-192.png`} width="192" height="192" alt="">
-        <div>
-          <h1>Toothlings</h1>
-          <p class="lede">Brushing with a little tooth</p>
-          <p class="sub">Two calm minutes, every morning and every night, for children aged about 2 to 7.</p>
-        </div>
+        <h1>Toothlings</h1>
+        <p class="lede">How are your child's teeth doing, really?</p>
       </section>
 
-      <section class="slide">
-        <p class="kicker">The problem</p>
-        <h2>The night brush doesn't reliably happen.</h2>
-        <div class="stats">
-          <div><b>52%</b><span>of children aged 3–7 were brushed every night in a 7-night diary</span></div>
-          <div><b>62 s</b><span>average toddler brush, filmed at home. 1 in 43 passed two minutes</span></div>
-          <div><b>47%</b><span>of Indian preschoolers have early childhood tooth decay</span></div>
-        </div>
-        <p class="src">Kitsaras 2021 · Martin 2019 · Devan 2022</p>
+      <section class="slide number">
+        <b>47%</b>
+        <p>of little kids in India already have tooth decay.</p>
+        <small>Preschoolers, early childhood caries · Devan 2022</small>
       </section>
 
-      <section class="slide">
-        <p class="kicker">The problem</p>
-        <h2>And when it happens, it's a fight.</h2>
-        <div class="stats two">
-          <div><b>52%</b><span>of parents of 1½–5-year-olds say brushing is “always a struggle”</span></div>
-          <div><b>#1</b><span>tactic parents describe on forums: holding the child down. It works, and they feel terrible</span></div>
-        </div>
-        <p class="src">Collett 2016 · Mumsnet threads, ~150 parents</p>
+      <section class="slide number">
+        <b>52%</b>
+        <p>of kids got brushed every night in a week-long diary. Most parents think theirs does.</p>
+        <small>Children aged 3–7 · Kitsaras 2021, Porter 2016</small>
       </section>
 
-      <section class="slide">
-        <p class="kicker">The problem</p>
-        <h2>Every fix fades, and the apps break trust.</h2>
-        <div class="split">
-          <div class="stats one">
-            <div><b>59–66</b><span>days, the median for a habit to become automatic. Novelty is gone in 6–8 weeks</span></div>
-          </div>
-          <div class="bars">
-            <p class="bars-title">What 780 one- and two-star reviews of kids' brushing apps complain about</p>
-            <div class="bar"><span>Bugs, broken updates</span><i style="--w:34%"></i><em>34%</em></div>
-            <div class="bar"><span>Lost progress</span><i style="--w:19%"></i><em>19%</em></div>
-            <div class="bar"><span>Camera says “not brushing”</span><i style="--w:19%"></i><em>19%</em></div>
-            <div class="bar"><span>Paywalls</span><i style="--w:16%"></i><em>16%</em></div>
-            <div class="bar"><span>Ads</span><i style="--w:2%"></i><em>2%</em></div>
-          </div>
-        </div>
-        <p class="src">Singh 2024 · Lally 2010 · our review of 11 apps' store reviews</p>
+      <section class="slide number">
+        <b>62<span>sec</span></b>
+        <p>A toddler's brush, timed at home. It should be two minutes.</p>
+        <small>Filmed at home · Martin 2019</small>
       </section>
 
-      <section class="slide">
-        <p class="kicker">The problem</p>
-        <h2>The one thing that works is used wrong.</h2>
-        <p class="body">Fluoride toothpaste twice a day means <b>24% fewer</b> decayed surfaces. Yet:</p>
-        <div class="stats">
-          <div><b>38%</b><span>of children aged 3–6 use more than a pea-sized amount</span></div>
-          <div><b>80%</b><span>started brushing later than the first tooth</span></div>
-          <div><b>Rinse</b><span>after brushing washes the fluoride away. Spit, don't rinse</span></div>
+      <section class="slide sky show">
+        <div class="words">
+          <h2>See every brush</h2>
+          <p>Morning and night, how long it went, and which nights got missed.</p>
         </div>
-        <p class="src">Cochrane, Marinho 2003 · CDC MMWR 2019</p>
+        <img class="phone" src={`${a}shot-grownups.jpg`} width="450" height="1000" alt="The grown-ups screen: minutes brushed each morning and night this week, and the diet diary">
       </section>
 
-      <section class="slide sky with-phone">
-        <div class="text">
-          <p class="kicker">Toothlings</p>
-          <h2>The app is the night brush.</h2>
-          <ul>
-            <li>A little tooth brushes along with your child</li>
-            <li>It listens for the sound of brushing, so two minutes means two minutes of brushing</li>
-            <li>A warm voice walks through every part of the mouth</li>
-            <li>The sky follows the clock: a sun in the morning, a moon at night</li>
-          </ul>
+      <section class="slide sky show">
+        <div class="words">
+          <h2>See the sugar</h2>
+          <p>Tap in what they ate. It counts the sweet stuff between meals.</p>
         </div>
-        <img class="phone" src={`${a}shot-1-morning.jpg`} width="480" height="960" alt="Good morning screen with the Toothling">
+        <img class="phone" src={`${a}shot-6-diet-diary.jpg`} width="480" height="960" alt="Diet diary with biscuits, juice and sweets marked as sugar between meals">
       </section>
 
-      <section class="slide sky with-phone">
-        <div class="text">
-          <p class="kicker">After the brush</p>
-          <h2>A shine, and a story.</h2>
-          <ul>
-            <li>The Toothling shines. Praise, never prizes</li>
-            <li>Twelve short told stories: sugar bugs, spit-don't-rinse, wobbly teeth, the dentist</li>
-            <li>A new one opens after each night's brush</li>
-            <li>The last word every night: <b>after brushing, only water</b></li>
-          </ul>
+      <section class="slide sky show pair">
+        <div class="words">
+          <h2>They brush with a friend</h2>
+          <p>A little tooth brushes along and tells them where to go next.</p>
         </div>
-        <img class="phone" src={`${a}shot-3-super-shine.jpg`} width="480" height="960" alt="Super shine after brushing">
-      </section>
-
-      <section class="slide sky with-phone">
-        <div class="text">
-          <p class="kicker">For grown-ups</p>
-          <h2>The bits a dentist asks about.</h2>
-          <ul>
-            <li>A week of brushing that was actually heard, morning and night</li>
-            <li>A three-tap diet diary that counts sugar between meals</li>
-            <li>Scan a toothpaste to check its fluoride for your child's age</li>
-            <li>The right amount of paste, shown as it goes on the brush</li>
-          </ul>
+        <div class="phones">
+          <img class="phone" src={`${a}shot-1-morning.jpg`} width="480" height="960" alt="Good morning screen with the Toothling">
+          <img class="phone" src={`${a}shot-3-super-shine.jpg`} width="480" height="960" alt="Super shine after brushing">
         </div>
-        <img class="phone" src={`${a}shot-6-diet-diary.jpg`} width="480" height="960" alt="Diet diary">
-      </section>
-
-      <section class="slide">
-        <p class="kicker">Calm by design</p>
-        <h2>Built to last years, not weeks.</h2>
-        <div class="grid">
-          <div><b>No streaks to lose</b><span>Nothing resets. Progress is backed up and comes back on a new phone</span></div>
-          <div><b>No camera judging</b><span>Brushing is heard, on the phone. Nothing is recorded</span></div>
-          <div><b>No ads, no tracking</b><span>No analytics, no third-party SDKs, no in-app purchases</span></div>
-          <div><b>Any toothbrush</b><span>No hardware to buy, no account to make</span></div>
-        </div>
-      </section>
-
-      <section class="slide">
-        <p class="kicker">What we claim</p>
-        <h2>“Brush every night.” Never “prevents cavities.”</h2>
-        <p class="body">Reminder texts and apps have raised brushing in trials, but none has shown fewer cavities. So Toothlings measures what it can honestly change: <b>nights brushed</b> and <b>minutes brushed</b>.</p>
-        <p class="body">Tips follow the American Academy of Pediatric Dentistry and the UK's Delivering Better Oral Health. Toothlings is not dental care; keep seeing your dentist.</p>
-        <p class="src">Borrelli 2025 · BRIGHT 2024</p>
       </section>
 
       <section class="slide sky get">
-        <div class="text">
-          <h2>Try Toothlings tonight.</h2>
-          <p class="body">Free. Android now, iPhone as a beta, Google Play and the App Store soon.</p>
-          <p class="link">Scan to download</p>
+        <div class="words">
+          <h2>Try it tonight</h2>
+          <p>Free on Android and iPhone.</p>
+          <small>It doesn't replace the dentist. Keep those visits going.</small>
         </div>
         <img class="qr" src={`${a}download-qr.svg`} width="240" height="240" alt="QR code for the download page">
       </section>
@@ -169,7 +99,7 @@ const description = "Toothlings makes the night brush something a small child wa
 
   <nav class="controls" aria-label="Slides">
     <button id="prev" aria-label="Previous slide">‹</button>
-    <span id="count">1 / 11</span>
+    <span id="count"></span>
     <button id="next" aria-label="Next slide">›</button>
   </nav>
 
@@ -227,7 +157,7 @@ const description = "Toothlings makes the night brush something a small child wa
   }
   :root {
     --navy: #1B1E4B; --ink2: #4A4E72; --ink3: #5D6185;
-    --mint: #3DD6B5; --mint-edge: #1F9E83; --gold: #FFCB45; --coral: #FF8A6B; --lilac: #A99BFF;
+    --mint: #3DD6B5; --mint-edge: #1F9E83; --coral: #FF8A6B;
     --cream: #FFF4DC;
   }
   * { box-sizing: border-box; }
@@ -238,67 +168,54 @@ const description = "Toothlings makes the night brush something a small child wa
     background: #F3E6C8;
   }
   .viewport { position: fixed; inset: 0 0 56px 0; overflow: hidden; }
-  .stage { width: 1280px; height: 720px; position: absolute; left: 50%; top: 50%; transform-origin: center center; transform: translate(-50%, -50%); }
+  .stage {
+    width: 1280px; height: 720px;
+    position: absolute; left: 50%; top: 50%;
+    transform-origin: center center; transform: translate(-50%, -50%);
+  }
   .slide {
     position: absolute; inset: 0;
     display: none;
-    padding: 72px 88px;
+    padding: 64px 96px;
     background: var(--cream);
     border-radius: 28px;
     box-shadow: 0 10px 40px rgba(27, 30, 75, 0.12);
     overflow: hidden;
   }
-  .slide.on { display: block; }
+  .slide.on { display: flex; }
   .sky { background: linear-gradient(180deg, #FFDC74 0%, #FFE7B3 45%, #FFF4DC 100%); }
 
-  h1 { font-size: 112px; font-weight: 900; line-height: 1; margin: 0; letter-spacing: -0.02em; }
-  h2 { font-size: 56px; font-weight: 900; line-height: 1.1; margin: 0 0 40px; letter-spacing: -0.01em; max-width: 1000px; }
-  .kicker { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mint-edge); margin: 0 0 16px; }
-  .lede { font-size: 40px; color: var(--ink2); margin: 12px 0 28px; }
-  .sub { font-size: 24px; color: var(--ink3); margin: 0; max-width: 620px; }
-  .body { font-size: 28px; line-height: 1.45; color: var(--ink2); max-width: 980px; margin: 0 0 24px; }
-  .body b { color: var(--navy); }
-  .src { position: absolute; left: 88px; bottom: 40px; margin: 0; font-size: 15px; color: var(--ink3); font-weight: 600; }
+  /* Cover */
+  .cover { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .big-icon { width: 200px; height: 200px; border-radius: 48px; box-shadow: 0 16px 40px rgba(154, 91, 0, 0.28); }
+  h1 { font-size: 120px; font-weight: 900; line-height: 1; margin: 36px 0 16px; letter-spacing: -0.02em; }
+  .lede { font-size: 38px; color: var(--ink2); margin: 0; }
 
-  .title-slide { display: none; align-items: center; gap: 64px; }
-  .title-slide.on { display: flex; }
-  .big-icon { width: 240px; height: 240px; border-radius: 56px; box-shadow: 0 16px 40px rgba(154, 91, 0, 0.28); }
+  /* One big number */
+  .number { flex-direction: column; justify-content: center; }
+  .number b { font-size: 240px; font-weight: 900; line-height: 0.9; color: var(--coral); letter-spacing: -0.03em; }
+  .number b span { font-size: 96px; margin-left: 12px; letter-spacing: 0; }
+  .number p { font-size: 44px; line-height: 1.25; margin: 32px 0 0; max-width: 980px; }
+  .number small { position: absolute; left: 96px; bottom: 40px; font-size: 16px; color: var(--ink3); font-weight: 600; }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .stats.two { grid-template-columns: repeat(2, 1fr); }
-  .stats.one { grid-template-columns: 1fr; }
-  .stats > div, .grid > div {
-    background: #fff; border-radius: 24px; padding: 32px;
-    box-shadow: 0 3px 0 #EADCC0;
+  /* Words on the left, the app on the right */
+  .show, .get { align-items: center; gap: 64px; }
+  .words { flex: 1; }
+  h2 { font-size: 80px; font-weight: 900; line-height: 1.05; margin: 0 0 24px; letter-spacing: -0.02em; }
+  .words p { font-size: 34px; line-height: 1.35; color: var(--ink2); margin: 0; max-width: 560px; }
+  .phone {
+    height: 620px; width: auto; flex: none;
+    border-radius: 32px; border: 6px solid #fff;
+    box-shadow: 0 18px 44px rgba(27, 30, 75, 0.22);
   }
-  .stats b { display: block; font-size: 72px; font-weight: 900; line-height: 1; color: var(--navy); margin-bottom: 16px; }
-  .stats span { display: block; font-size: 22px; line-height: 1.4; color: var(--ink2); }
+  .phones { display: flex; gap: 28px; flex: none; }
+  .phones .phone:last-child { margin-top: 40px; }
+  .pair .phone { height: 560px; }
+  .pair h2 { font-size: 68px; }
 
-  .split { display: grid; grid-template-columns: 340px 1fr; gap: 32px; align-items: start; }
-  .bars { background: #fff; border-radius: 24px; padding: 28px 32px; box-shadow: 0 3px 0 #EADCC0; }
-  .bars-title { font-size: 18px; color: var(--ink3); margin: 0 0 16px; }
-  .bar { display: grid; grid-template-columns: 280px 1fr 60px; align-items: center; gap: 16px; font-size: 21px; margin: 10px 0; }
-  .bar i { display: block; height: 22px; border-radius: 11px; background: linear-gradient(90deg, var(--coral) var(--w), #F4EADB var(--w)); }
-  .bar em { font-style: normal; font-weight: 900; text-align: right; }
-
-  .with-phone { display: none; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
-  .with-phone.on { display: grid; }
-  .with-phone h2 { font-size: 52px; margin-bottom: 28px; }
-  .with-phone ul { margin: 0; padding: 0; list-style: none; }
-  .with-phone li { font-size: 25px; line-height: 1.4; color: var(--ink2); padding-left: 36px; position: relative; margin: 0 0 16px; }
-  .with-phone li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 16px; height: 16px; border-radius: 50%; background: var(--mint); }
-  .with-phone li b { color: var(--navy); }
-  .phone { width: 280px; height: auto; border-radius: 28px; border: 5px solid #fff; box-shadow: 0 16px 40px rgba(27, 30, 75, 0.2); }
-
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .grid b { display: block; font-size: 30px; font-weight: 900; margin-bottom: 8px; }
-  .grid span { display: block; font-size: 22px; line-height: 1.4; color: var(--ink2); }
-
-  .get { display: none; grid-template-columns: 1fr 280px; gap: 56px; align-items: center; }
-  .get.on { display: grid; }
-  .get h2 { font-size: 72px; }
-  .link { font-size: 26px; font-weight: 900; color: var(--mint-edge); margin: 0; }
-  .qr { width: 280px; height: 280px; border-radius: 28px; background: #fff; padding: 8px; box-shadow: 0 6px 0 #EADCC0; }
+  /* Last slide */
+  .get small { display: block; margin-top: 40px; font-size: 20px; color: var(--ink3); }
+  .qr { width: 300px; height: 300px; flex: none; border-radius: 32px; background: #fff; padding: 10px; box-shadow: 0 6px 0 #EADCC0; }
 
   .controls {
     position: fixed; left: 0; right: 0; bottom: 0; height: 56px;
@@ -313,11 +230,11 @@ const description = "Toothlings makes the night brush something a small child wa
   .controls button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 
   @media print {
+    @page { size: 1280px 720px; margin: 0; }
     html, body { overflow: visible; height: auto; background: #fff; }
-    .viewport { position: static; display: block; }
-    .stage { transform: none !important; position: static; height: auto; }
-    .slide, .title-slide, .with-phone, .get { position: relative; display: block; break-after: page; height: 720px; margin: 0 0 16px; box-shadow: none; }
-    .title-slide { display: flex; } .with-phone, .get { display: grid; }
+    .viewport { position: static; }
+    .stage { position: static; transform: none !important; height: auto; }
+    .slide { position: relative; display: flex; break-after: page; height: 720px; border-radius: 0; box-shadow: none; }
     .controls { display: none; }
   }
 </style>
