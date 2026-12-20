@@ -8,10 +8,12 @@ const version = "1.0";
 const size = "66 MB";
 const apk = "https://github.com/namanvashistha/littleunknown/releases/download/toothlings-android-1.0/toothlings-1.0.apk";
 const sha256 = "3f20ee89dff8cd279850cc4b02719461928283b6a7fa255d5850e3617dfd799d";
+// iPhone: the public TestFlight link (app ID 6838077043), until the App Store listing is live.
+const testflight = "https://testflight.apple.com/join/gx7MfQNq";
 
 const url = "https://littleunknown.com/apps/toothlings/android/";
-const title = "Toothlings for Android";
-const description = "Brushing with a little tooth. Download Toothlings for Android, the bedtime brushing app where a little tooth brushes along with your child.";
+const title = "Get Toothlings · Android and iPhone";
+const description = "Brushing with a little tooth. Get Toothlings for Android or iPhone, the bedtime brushing app where a little tooth brushes along with your child.";
 const a = "/apps/toothlings/";
 const shots = [
   ["shot-1-morning.jpg", "A Toothling saying good morning"],
@@ -47,9 +49,13 @@ const shots = [
       <img class="icon" src={`${a}icon-192.png`} width="96" height="96" alt="">
       <h1>Toothlings</h1>
       <p class="tag">Brushing with a little tooth</p>
-      <a class="download" href={apk} download>Download for Android</a>
-      <p class="meta">Version {version} · {size} · Android 8 or newer</p>
-      <p class="soon">Coming to Google Play soon. Until then, it installs straight from here.</p>
+      <div class="buttons">
+        <a class="download" href={apk} download>Download for Android</a>
+        <a class="iphone" href={testflight}>Get it on iPhone</a>
+      </div>
+      <p class="meta">Android 8 or newer · version {version} · {size}</p>
+      <p class="meta">iPhone: a beta, through Apple's TestFlight app</p>
+      <p class="soon">Coming to Google Play and the App Store soon.</p>
     </header>
 
     <ul class="shots" aria-label="Screenshots">
@@ -59,7 +65,7 @@ const shots = [
     </ul>
 
     <section class="card">
-      <h2>How to install</h2>
+      <h2>Installing on Android</h2>
       <ol>
         <li>Tap <b>Download for Android</b> on your phone.</li>
         <li>Open the file when it finishes. If Android asks, let your browser install apps. You can switch it off again after.</li>
@@ -129,8 +135,26 @@ const shots = [
     transition: transform 0.08s, box-shadow 0.08s;
   }
   .download:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--mint-edge); }
-  .download:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
-  .meta { font-size: 15px; color: var(--ink3); margin: 16px 0 4px; }
+  .download:focus-visible, .iphone:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .buttons a { width: 300px; max-width: 100%; padding-left: 16px; padding-right: 16px; text-align: center; white-space: nowrap; }
+  .iphone {
+    display: inline-block;
+    min-height: 64px;
+    padding: 18px 36px;
+    border-radius: 22px;
+    background: #fff;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #EADCC0;
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .iphone:active { transform: translateY(4px); box-shadow: 0 1px 0 #EADCC0; }
+  .meta { font-size: 15px; color: var(--ink3); margin: 4px 0; }
+  .buttons + .meta { margin-top: 20px; }
+  .meta + .soon { margin-top: 4px; }
   .soon { font-size: 15px; color: var(--ink2); margin: 0; }
   .shots {
     list-style: none; padding: 0; margin: 40px 0;
