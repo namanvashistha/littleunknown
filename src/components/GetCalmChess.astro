@@ -1,0 +1,28 @@
+---
+// Where to get Calm Chess, on its page.
+//
+// The signed release APK lives on a GitHub release, not in this repository.
+// Bump the version, size and link together with each new Android build.
+const version = "1.4";
+const size = "13 MB";
+const apk = "https://github.com/namanvashistha/littleunknown/releases/download/calm-chess-android-1.4/calm-chess-1.4.apk";
+const appStore = "https://apps.apple.com/app/id6823705560";
+---
+<div class="get">
+  <div class="row">
+    <a class="app" href={apk} data-umami-event="android-apk" data-umami-event-app="calm-chess">Download for Android</a>
+    <a class="app quiet" href={appStore} data-umami-event="app-store" data-umami-event-app="calm-chess">Get it on iPhone</a>
+  </div>
+  <p class="note">Android 12 or newer · version {version} · {size}. Open the file once it has downloaded; your phone may ask you to allow installs from your browser.</p>
+</div>
+<style>
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .get a.app {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 12px;
+    background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 15px; font-weight: 700; text-decoration: none;
+  }
+  .get a.app.quiet { background: transparent; color: var(--ink); }
+  .get a.app:active { transform: scale(.97); }
+  .get a.app:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .note { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--graphite); }
+</style>
