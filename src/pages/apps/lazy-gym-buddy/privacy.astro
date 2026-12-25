@@ -4,21 +4,31 @@ import PageHead from "../../../components/PageHead.astro";
 ---
 <Base
   title="Halves (Lazy Gym Buddy) · privacy"
-  description="Privacy policy for Halves, version 2.0 of Lazy Gym Buddy. We collect nothing. Your plans stay in iCloud, between you and your friend."
+  description="Privacy policy for Halves, the app that was Lazy Gym Buddy. Your names and plans stay in iCloud. Usage data can be turned off."
 >
-  <PageHead title="privacy" intro="We collect nothing. Your plans stay in iCloud, between you and your friend." />
+  <PageHead title="privacy" intro="Your names and plans stay in iCloud, between you and your friend. After version 2.0, we count how the app is used, and you can turn that off." />
   <div class="measure doc">
-    <p>This covers Halves (version 2.0) and Lazy Gym Buddy (version 1.0), which are the same app. Neither has accounts, analytics, advertising or tracking.</p>
-    <h2>Halves, version 2.0</h2>
+    <p>This covers Halves (version 2.0 and later) and Lazy Gym Buddy (version 1.0), which are the same app. No version has accounts, advertising or tracking across other apps and websites. Versions 1.0 and 2.0 send us nothing. Versions after 2.0 send usage data, described below.</p>
+    <h2>Halves: your names and plans</h2>
     <p>The app keeps the first name you type, the times you could go, the times you agreed on, and the days you went to the gym.</p>
     <ul>
       <li>This is stored on your iPhone and, once you invite a friend, in Apple’s iCloud. The one friend who opens your link can see it, and you can see theirs.</li>
-      <li>We have no server and can’t read any of it.</li>
-      <li>The app doesn’t use your location or Apple Health. You say you’re at the gym by tapping.</li>
+      <li>We can’t read any of it.</li>
+      <li>The app never asks for your location or reads Apple Health. You say you’re at the gym by tapping.</li>
       <li>If you allow notifications, reminders are set on your iPhone, and Apple delivers news of your friend’s changes.</li>
       <li>Widgets read a copy that stays on your iPhone.</li>
     </ul>
     <p>To delete the shared plan: Month → … → Stop going with your friend. Apple’s own privacy policy covers iCloud.</p>
+    <h2>Usage data, in versions after 2.0</h2>
+    <p>Unless you turn it off, the app sends what is done in it to PostHog, an analytics service that stores it in the EU for us. This includes:</p>
+    <ul>
+      <li>A random ID made when you first open the app. It is not your name, email or Apple Account.</li>
+      <li>Actions such as making an invite, agreeing on a day or checking in at the gym, with the local hour and weekday they happened.</li>
+      <li>How many gym days you have, and how many you and your friend went together.</li>
+      <li>Your app version, iPhone model and iOS version, and the rough area your internet address points to (country, city, postcode, approximate coordinates).</li>
+    </ul>
+    <p>It never includes your name, your friend’s name, your invite link, or the days and hours you pick. There are no screen recordings. We use it to see where the app is confusing. It is not sold or used for ads.</p>
+    <p>To turn it off: … → Share usage data. Nothing more is sent after that. To have data already sent deleted, email us.</p>
     <h2>Lazy Gym Buddy, version 1.0</h2>
     <p>With your permission, version 1.0 reads workouts, heart rate, active energy burned and step count from Apple Health. It uses them only on your iPhone, to show which days you worked out this week and to notice a workout you recorded elsewhere.</p>
     <ul>
@@ -28,10 +38,10 @@ import PageHead from "../../../components/PageHead.astro";
       <li>It also remembers the date of the last workout the panda saw. Deleting the app deletes it.</li>
     </ul>
     <h2>Children</h2>
-    <p>We collect no personal information from anyone, including children.</p>
+    <p>The app is not aimed at children, and we don’t knowingly collect personal information from them.</p>
     <h2>Changes and contact</h2>
-    <p>If this ever changes, this page will be updated before the app does. Questions: <a href="mailto:hello@mail.littleunknown.com">hello@mail.littleunknown.com</a>.</p>
-    <p class="comment">Last updated 24 December 2026.</p>
+    <p>If this changes, this page will be updated before the app does. Questions: <a href="mailto:hello@mail.littleunknown.com">hello@mail.littleunknown.com</a>.</p>
+    <p class="comment">Last updated 26 December 2026.</p>
   </div>
 </Base>
 <style>
